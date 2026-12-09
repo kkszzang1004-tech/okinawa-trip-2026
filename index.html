@@ -208,11 +208,11 @@ footer{margin:30px 0 10px;font-size:12px;color:var(--muted);text-align:center;li
       <button class="ptoggle" id="bgmlyr" type="button" aria-expanded="false" aria-controls="bgmlyrics">가사</button>
     </div>
     <div class="pfoot">
-      <div class="pbar" id="bgmbar" role="progressbar" aria-label="테마곡 재생 위치" aria-valuemin="0" aria-valuemax="113" aria-valuenow="0"><i id="bgmfill"></i></div>
-      <span class="time" id="bgmtime">0:00 / 1:53</span>
+      <div class="pbar" id="bgmbar" role="progressbar" aria-label="테마곡 재생 위치" aria-valuemin="0" aria-valuemax="110" aria-valuenow="0"><i id="bgmfill"></i></div>
+      <span class="time" id="bgmtime">0:00 / 1:50</span>
     </div>
     <div class="plyrics" id="bgmlyrics" hidden>
-      <p><b>1절</b>십이월의 서울은 차가운 바람<br>두꺼운 코트 위로 눈이 내려도<br>엄마 아빠 손잡고 도아 재윤이<br>따뜻한 바다로 떠나가요</p>
+      <p><b>1절</b>십이월의 천안은 차가운 바람<br>두꺼운 코트 위로 눈이 내려도<br>엄마 아빠 손잡고 도아 재윤이<br>따뜻한 바다로 떠나가요</p>
       <p><b>후렴</b>오키나와 겨울 바다 불러 봐요<br>아빠 엄마 도아 그리고 재윤이<br>차탄의 노을 아래 웃음소리<br>함께 걷는 이 길이 참 좋아</p>
       <p><b>2절</b>모토부 파란 바다 츄라우미<br>커다란 수조 앞에 눈이 반짝여<br>신난 도아 웃음에 재윤이도 까르르<br>우리 가족 행복이 멈추지 않아</p>
       <p><b>후렴</b>오키나와 겨울 바다 불러 봐요<br>아빠 엄마 도아 그리고 재윤이<br>차탄의 노을 아래 웃음소리<br>함께 걷는 이 길이 참 좋아</p>
@@ -640,7 +640,7 @@ footer{margin:30px 0 10px;font-size:12px;color:var(--muted);text-align:center;li
 
   function paint(){
     var d=audio.duration;
-    var total=(isFinite(d)&&d>0)?d:113;
+    var total=(isFinite(d)&&d>0)?d:110;
     fill.style.width=(Math.min(audio.currentTime,total)/total*100)+'%';
     time.textContent=fmt(audio.currentTime)+' / '+fmt(Math.round(total));
     bar.setAttribute('aria-valuemax',Math.round(total));
