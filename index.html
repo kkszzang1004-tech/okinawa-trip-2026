@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbf2e3">
+<title>오키나와 가족여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --sand:#fbf2e3; --paper:#fffaf0; --ink:#1f2a2e; --muted:#6b7a7a;
+  --sea:#0e6b76; --sea-soft:#d8ecec; --coral:#dc5b39; --sun:#eaa72c;
+  --line:rgba(31,42,46,.14); --shadow:0 8px 24px rgba(31,42,46,.10);
+  --font-title:'Jua','Pretendard',system-ui,sans-serif;
+  --font-body:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --sand:#0f1a1e; --paper:#16242a; --ink:#ece5d7; --muted:#93a3a3;
+    --sea:#5cbcc6; --sea-soft:#1d3238; --coral:#ff8a64; --sun:#f0b74a;
+    --line:rgba(236,229,215,.16); --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--sand); color:var(--ink); font-family:var(--font-body);
+  font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+a{color:var(--sea)}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+[data-wide] main{max-width:860px}
+
+/* hero */
+.hero{position:relative;margin:0 -16px 8px;padding:26px 20px 18px;background:
+  radial-gradient(120% 90% at 100% 0%, rgba(234,167,44,.22), transparent 60%),
+  radial-gradient(90% 80% at 0% 20%, rgba(14,107,118,.16), transparent 60%),
+  var(--paper);
+  border-bottom:1px solid var(--line); overflow:hidden}
+.hero .stamp{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--coral);border:1.5px solid var(--coral);border-radius:999px;padding:3px 10px;transform:rotate(-2deg)}
+.hero h1{font-family:var(--font-title);font-size:38px;line-height:1.1;margin:12px 0 6px;letter-spacing:-.01em}
+.hero .sub{margin:0;color:var(--muted);font-size:14px}
+.hero .who{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.tickets{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ticket{flex:1 1 160px;min-width:0;background:var(--sand);border:1px dashed var(--line);border-radius:12px;
+  padding:10px 12px;position:relative}
+.ticket:before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;margin-top:-6px;
+  border-radius:50%;background:var(--paper);border:1px dashed var(--line)}
+.ticket span{font-size:11px;letter-spacing:.14em;color:var(--coral);text-transform:uppercase}
+.ticket b{display:block;font-family:var(--font-title);font-size:22px;line-height:1.2}
+.ticket i{display:block;font-style:normal;font-size:13px;color:var(--ink)}
+.ticket i + i{color:var(--muted)}
+
+/* bgm player */
+.player{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:9px 11px 8px;box-shadow:var(--shadow);min-width:0}
+.prow{display:flex;align-items:center;gap:10px;min-width:0}
+.pbtn{flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--sea);color:var(--paper);display:grid;place-items:center;
+  box-shadow:0 3px 10px rgba(14,107,118,.28);touch-action:manipulation}
+.pbtn:active{transform:scale(.96)}
+.pbtn svg{width:18px;height:18px;display:block;fill:currentColor}
+.pbtn .i-pause{display:none}
+.player.playing .pbtn .i-play{display:none}
+.player.playing .pbtn .i-pause{display:block}
+.pmeta{flex:1 1 auto;min-width:0}
+.pmeta b{display:block;font-family:var(--font-title);font-size:15px;line-height:1.3;font-weight:400;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptoggle{flex:0 0 auto;font-family:var(--font-body);font-size:12px;color:var(--ink);background:var(--sand);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;touch-action:manipulation}
+.pfoot{display:flex;align-items:center;gap:9px;margin:4px 2px 0;min-width:0}
+.pbar{flex:1 1 auto;min-width:0;position:relative;display:flex;align-items:center;height:16px;cursor:pointer;touch-action:manipulation}
+.pbar:before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:99px;background:var(--line)}
+.pbar i{position:relative;display:block;height:4px;width:0;border-radius:99px;background:var(--coral);
+  transition:width .18s linear}
+.pfoot .time{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.plyrics{margin:6px 0 0;padding:9px 2px 2px;border-top:1px dotted var(--line);font-size:13px;
+  color:var(--ink);max-height:190px;overflow-y:auto;overscroll-behavior:contain}
+.plyrics p{margin:0 0 9px}
+.plyrics p:last-child{margin-bottom:0}
+.plyrics b{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--coral);font-weight:600;margin-bottom:1px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--sand) 88%, transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -16px 18px}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--ink);padding:6px 11px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line)}
+
+h2{font-family:var(--font-title);font-size:23px;margin:34px 0 4px;letter-spacing:-.01em}
+h2 .n{color:var(--coral);font-size:16px;margin-right:6px;vertical-align:2px}
+.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+/* route map */
+.mapwrap{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 6px 4px;box-shadow:var(--shadow)}
+svg.map{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);padding:6px 12px 12px}
+.legend b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+/* day cards */
+.day{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;
+  margin:0 0 14px;box-shadow:var(--shadow)}
+.day .dhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+  padding-bottom:10px;margin-bottom:10px}
+.day .dnum{font-family:var(--font-title);color:var(--coral);font-size:14px}
+.day h3{font-family:var(--font-title);font-size:21px;margin:0;line-height:1.1}
+.day .base{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl time{flex:0 0 52px;font-family:var(--font-title);font-size:15px;color:var(--sea);padding-top:1px}
+.tl .what{min-width:0;flex:1}
+.tl .what b{font-weight:600;font-size:15.5px}
+.tl .what p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.tl li.move time{color:var(--sun)}
+.tl li.move .what b:after{content:" · 이동";font-size:12px;color:var(--sun);font-weight:500}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.strip img{width:100%;height:118px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.tip{margin:12px 0 0;padding:10px 12px;background:var(--sea-soft);border-radius:12px;font-size:13.5px}
+.tip b{color:var(--sea)}
+
+/* place cards */
+.places{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.places{grid-template-columns:1fr 1fr}}
+.place{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.place img{width:100%;height:170px;object-fit:cover;cursor:zoom-in}
+.place .body{padding:12px 14px 14px}
+.place h3{font-family:var(--font-title);font-size:18px;margin:0 0 2px}
+.place p{margin:0;font-size:13.5px;color:var(--muted)}
+.place .row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px}
+.place .row a{text-decoration:none;border-bottom:1px solid currentColor}
+.place .row .meta{color:var(--muted)}
+
+/* checklist */
+.check{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 14px;box-shadow:var(--shadow)}
+.check label{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line);cursor:pointer}
+.check label:last-child{border-bottom:0}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;
+  border:1.5px solid var(--line);border-radius:7px;background:var(--sand);position:relative;cursor:pointer}
+.check input:checked{background:var(--sea);border-color:var(--sea)}
+.check input:checked:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:2px solid var(--paper);border-top:0;border-left:0;transform:rotate(42deg)}
+.check .txt{min-width:0}
+.check .txt b{display:block;font-weight:600;font-size:15px}
+.check input:checked + .txt b{text-decoration:line-through;color:var(--muted)}
+.check .txt em{font-style:normal;font-size:13px;color:var(--muted)}
+.checkbar{display:flex;align-items:center;gap:10px;padding:10px 2px 4px;font-size:13px;color:var(--muted)}
+.checkbar .bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.checkbar .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .3s}
+
+/* notes */
+.notes{background:var(--paper);border-left:4px solid var(--coral);border-radius:14px;padding:12px 14px;
+  box-shadow:var(--shadow);font-size:14px}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.notes li{margin:5px 0}
+.notes a{word-break:break-all}
+iframe.mapframe{width:100%;height:240px;border:0;border-radius:14px;background:var(--sea-soft);display:block}
+.mapacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mapbtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;text-decoration:none;color:var(--paper);
+  background:var(--sea);border-radius:10px;padding:8px 13px;box-shadow:0 2px 8px rgba(14,107,118,.22)}
+.mapbtn.ghost{background:var(--paper);color:var(--sea);border:1px solid var(--sea)}
+.caption{font-size:12px;color:var(--muted);margin:6px 2px 0}
+footer{margin:30px 0 10px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,14,16,.94);display:none;z-index:80;align-items:center;justify-content:center;
+  padding:14px calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 14px}
+.lb.on{display:flex;flex-direction:column}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:10px}
+.lb .cap{color:#f4ede0;font-size:13.5px;margin-top:10px;text-align:center}
+.lb .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;color:#fff;font-size:26px;
+  background:none;border:0;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="stamp">2026 – 27 winter</span>
+  <h1>오키나와 가족여행</h1>
+  <p class="sub">12월 27일(일) – 1월 2일(토) · 5박 6일</p>
+  <p class="who">아빠 · 엄마 · 5살 · 1살 — 렌터카로 차탄 → 모토부 → 나하</p>
+  <div class="tickets">
+    <div class="ticket"><span>가는 편</span><b>12/27</b><i>인천 13:20 출발</i><i>나하 15:35 도착 예상</i></div>
+    <div class="ticket"><span>오는 편</span><b>1/2</b><i>나하 15:35 출발</i><i>인천 17:50 도착 예상</i></div>
+  </div>
+
+  <div class="player" id="bgmplayer">
+    <audio id="trip-bgm" autoplay preload="auto" loop playsinline src="okinawa-bgm.mp3"></audio>
+    <div class="prow">
+      <button class="pbtn" id="bgmbtn" type="button" aria-label="여행 테마곡 재생" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.4" width="4.4" height="15.2" rx="1.4"/><rect x="13.6" y="4.4" width="4.4" height="15.2" rx="1.4"/></svg>
+      </button>
+      <div class="pmeta">
+        <b>🏝️ 오키나와 겨울 바다</b>
+        <span>도아·재윤이 버전 · 가족여행 테마곡</span>
+      </div>
+      <button class="ptoggle" id="bgmlyr" type="button" aria-expanded="false" aria-controls="bgmlyrics">가사</button>
+    </div>
+    <div class="pfoot">
+      <div class="pbar" id="bgmbar" role="progressbar" aria-label="테마곡 재생 위치" aria-valuemin="0" aria-valuemax="113" aria-valuenow="0"><i id="bgmfill"></i></div>
+      <span class="time" id="bgmtime">0:00 / 1:53</span>
+    </div>
+    <div class="plyrics" id="bgmlyrics" hidden>
+      <p><b>1절</b>십이월의 서울은 차가운 바람<br>두꺼운 코트 위로 눈이 내려도<br>엄마 아빠 손잡고 도아 재윤이<br>따뜻한 바다로 떠나가요</p>
+      <p><b>후렴</b>오키나와 겨울 바다 불러 봐요<br>아빠 엄마 도아 그리고 재윤이<br>차탄의 노을 아래 웃음소리<br>함께 걷는 이 길이 참 좋아</p>
+      <p><b>2절</b>모토부 파란 바다 츄라우미<br>커다란 수조 앞에 눈이 반짝여<br>신난 도아 웃음에 재윤이도 까르르<br>우리 가족 행복이 멈추지 않아</p>
+      <p><b>후렴</b>오키나와 겨울 바다 불러 봐요<br>아빠 엄마 도아 그리고 재윤이<br>차탄의 노을 아래 웃음소리<br>함께 걷는 이 길이 참 좋아</p>
+      <p><b>브리지</b>나하 국제거리 천천히 걸으며<br>새해 첫날을 함께 맞아요<br>도아도 재윤이도 오래 기억하도록<br>사진 속에 웃음을 담아 둘게요</p>
+      <p><b>후렴</b>오키나와 겨울 바다 불러 봐요<br>아빠 엄마 도아 그리고 재윤이<br>차탄의 노을 아래 웃음소리<br>함께 걷는 이 길이 참 좋아</p>
+    </div>
+  </div>
+</header>
+
+<nav><div class="in">
+  <a href="#map">이동 경로</a>
+  <a href="#d1">12/27</a><a href="#d2">12/28</a><a href="#d3">12/29</a><a href="#d4">12/30</a>
+  <a href="#d5">12/31</a><a href="#d6">1/1</a><a href="#d7">1/2</a>
+  <a href="#places">장소</a><a href="#check">준비물</a><a href="#notes">확인할 것</a>
+</div></nav>
+
+<main>
+
+<h2 id="map"><span class="n">01</span>이동 경로</h2>
+<p class="lead">남쪽 나하에서 시작해 차탄 → 모토부로 올라갔다가, 마지막 날 나하로 내려옵니다. 굵은 선이 차로 이동하는 구간이에요.</p>
+<div class="mapwrap">
+<svg class="map" viewBox="0 0 340 520" role="img" aria-label="오키나와 이동 경로 개략도">
+  <!-- island silhouette (schematic) -->
+  <path d="M182 22 C214 30 236 52 242 86 C248 120 232 146 226 176 C220 208 236 234 232 262
+           C228 292 206 312 196 338 C186 364 196 390 188 414 C180 438 156 452 142 468
+           C128 484 118 502 104 500 C92 498 90 482 96 466 C104 444 118 424 124 404
+           C130 384 120 362 126 340 C132 318 152 300 160 278 C168 256 160 232 166 208
+           C172 184 190 166 192 142 C194 118 178 96 176 72 C174 50 176 32 182 22 Z"
+        fill="var(--sea-soft)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="196" y="300" font-size="10" fill="var(--muted)" font-family="Pretendard,sans-serif" transform="rotate(78 196 300)">오키나와 본섬 (개략도)</text>
+
+  <!-- route -->
+  <path class="route" d="M146 452 C150 420 168 398 176 372 C184 346 178 322 186 300 C194 276 214 250 216 222 C218 196 206 170 208 140 C210 110 224 84 226 62"
+        fill="none" stroke="var(--coral)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 6" opacity=".9"/>
+  <path d="M186 300 C214 300 238 316 246 340" fill="none" stroke="var(--sun)" stroke-width="2.6"
+        stroke-linecap="round" stroke-dasharray="3 6"/>
+
+  <!-- stops -->
+  <g font-family="Pretendard,sans-serif">
+    <circle cx="146" cy="452" r="13" fill="var(--sea)"/><text x="146" y="457" font-size="13" fill="#fff" text-anchor="middle">1</text>
+    <text x="30" y="438" font-size="13" fill="var(--ink)" font-weight="600">나하공항</text>
+    <text x="30" y="453" font-size="11" fill="var(--muted)">12/27 15:35 도착</text>
+
+    <circle cx="186" cy="300" r="13" fill="var(--sea)"/><text x="186" y="305" font-size="13" fill="#fff" text-anchor="middle">2</text>
+    <text x="30" y="288" font-size="13" fill="var(--ink)" font-weight="600">차탄 · 캄파나</text>
+    <text x="30" y="303" font-size="11" fill="var(--muted)">12/27–30 · 선셋비치</text>
+
+    <circle cx="226" cy="62" r="13" fill="var(--sea)"/><text x="226" y="67" font-size="13" fill="#fff" text-anchor="middle">3</text>
+    <text x="150" y="34" font-size="13" fill="var(--ink)" font-weight="600">모토부 · 츄라우미</text>
+    <text x="150" y="49" font-size="11" fill="var(--muted)">12/30–1/1</text>
+
+    <circle cx="246" cy="340" r="13" fill="var(--coral)"/><text x="246" y="345" font-size="13" fill="#fff" text-anchor="middle">4</text>
+    <text x="196" y="366" font-size="13" fill="var(--ink)" font-weight="600">나하 · 오리온</text>
+    <text x="196" y="381" font-size="11" fill="var(--muted)">1/1–2</text>
+  </g>
+
+  <!-- leg labels -->
+  <g font-family="Pretendard,sans-serif" font-size="11" fill="var(--coral)">
+    <text x="152" y="420">차 53분 · 33km</text>
+    <text x="196" y="176" transform="rotate(-64 196 176)">차 83분 · 72km</text>
+    <text x="330" y="330" fill="var(--sun)" text-anchor="end">차 93분 · 88km</text>
+  </g>
+</svg>
+<div class="legend">
+  <span><b>① → ②</b> 12/27 공항에서 차탄까지 53분(16시 기준·유료도로)</span>
+  <span><b>② → ③</b> 12/30 모토부까지 83분</span>
+  <span><b>③ → ④</b> 1/1 나하까지 93분</span>
+  <span>구글 지도 2026-12-08 조회, 그날 그 시각 교통 기준입니다.</span>
+</div>
+</div>
+
+<h2 id="d1"><span class="n">02</span>날짜별 일정</h2>
+<p class="lead">12/31 오전 츄라우미만 정해져 있어서, 나머지는 아이들 리듬에 맞춰 비워 둔 시간을 섞어 짰습니다.</p>
+
+<article class="day" id="day1">
+  <div class="dhead"><span class="dnum">1일차</span><h3>12/27 일</h3><span class="base">차탄 · 캄파나</span></div>
+  <ol class="tl">
+    <li><time>13:20</time><div class="what"><b>인천 출발</b><p>국제선이라 11시 20분까지 공항 도착 추천</p></div></li>
+    <li><time>15:35</time><div class="what"><b>나하공항 도착 (예상)</b><p>입국·수하물 30~40분. 도착 시각은 항공권으로 한 번 더 확인</p></div></li>
+    <li class="move"><time>16:15</time><div class="what"><b>렌터카 픽업</b><p>예약은 15:00인데 도착이 늦으니 예약처에 항공편 번호·도착 시간을 미리 알려 두기</p></div></li>
+    <li class="move"><time>17:10</time><div class="what"><b>캄파나 도착</b><p>공항에서 53분·33km, 유료도로 있음</p></div></li>
+    <li><time>17:40</time><div class="what"><b>선셋비치 일몰</b><p>호텔에서 도보 1분. 12월 말 해는 17시 40분~50분 사이에 집니다</p></div></li>
+    <li><time>18:30</time><div class="what"><b>저녁 · 데포아일랜드</b><p>미하마 아메리칸빌리지까지 도보 3분. 이온 차탄(밤 11시까지)에서 첫날 장보기</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/sunset1.jpg" alt="차탄 선셋비치" data-cap="차탄 선셋비치 — 캄파나에서 도보 1분">
+    <img src="img/campana1.jpg" alt="베셀 호텔 캄파나 오키나와" data-cap="베셀 호텔 캄파나 오키나와, 선셋비치 쪽에서">
+  </div>
+  <p class="tip"><b>첫날은 무리하지 않기.</b> 비행기에서 내려 렌터카까지 하면 아이들은 이미 지쳐 있어요. 저녁은 호텔 근처에서 끝내는 게 좋습니다.</p>
+</article>
+
+<article class="day" id="day2">
+  <div class="dhead"><span class="dnum">2일차</span><h3>12/28 월</h3><span class="base">차탄 · 캄파나</span></div>
+  <ol class="tl">
+    <li><time>08:30</time><div class="what"><b>호텔 조식 후 선셋비치</b><p>모래놀이·산책. 12월이라 수영은 어렵고 물은 발목까지만</p></div></li>
+    <li><time>11:30</time><div class="what"><b>미하마에서 점심</b><p>아메리칸빌리지 안 식당가는 도보권</p></div></li>
+    <li><time>13:30</time><div class="what"><b>숙소 낮잠 · 자유 시간</b><p>1살 낮잠 시간. 겨울에는 옥상 수영장(스카이풀)이 닫혀요 — 3월 말~10월 운영</p></div></li>
+    <li><time>16:00</time><div class="what"><b>데포아일랜드 산책</b><p>바다 쪽 통로와 계단이 사진 찍기 좋아요. 관람차는 2022년에 철거돼 없습니다</p></div></li>
+    <li><time>18:00</time><div class="what"><b>저녁</b><p>차탄은 미군 기지 옆이라 스테이크·타코라이스 집이 많아요</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/sunset3.jpg" alt="선셋비치 산책로" data-cap="선셋비치 옆 산책로와 계단">
+    <img src="img/amvillage3.jpg" alt="아메리칸빌리지 저녁" data-cap="해 질 무렵 미하마 아메리칸빌리지">
+  </div>
+</article>
+
+<article class="day" id="day3">
+  <div class="dhead"><span class="dnum">3일차</span><h3>12/29 화</h3><span class="base">차탄 기준 · 하루 외출</span></div>
+  <ol class="tl">
+    <li><time>09:30</time><div class="what"><b>오키나와 월드</b><p>차 40분·28km. 9:00 오픈, 마지막 입장 16:00. 석회동굴과 류큐 마을</p></div></li>
+    <li><time>10:30</time><div class="what"><b>에이사 공연 · 뱀 쇼</b><p>공연은 10:30·12:30·14:30 등 하루 세 번. 5살이 좋아할 자리</p></div></li>
+    <li><time>12:30</time><div class="what"><b>동굴 산책 · 점심</b><p>동굴 안은 서늘하니 얇은 겉옷 하나</p></div></li>
+    <li><time>14:00</time><div class="what"><b>숙소로 복귀</b><p>오후는 비워 두고, 컨디션 좋으면 이온 차탄 쇼핑으로 대체</p></div></li>
+    <li><time>18:00</time><div class="what"><b>저녁 · 짐 정리</b><p>다음 날 모토부로 이동이라 캐리어 정리해 두기</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/world1.jpg" alt="오키나와 월드 석회동굴" data-cap="오키나와 월드 석회동굴 — 5살도 걸을 만한 길">
+    <img src="img/world2.jpg" alt="오키나와 월드 입구" data-cap="오키나와 월드 입구의 시사">
+  </div>
+  <p class="tip"><b>부세나를 꼭 보고 싶다면 12/28로.</b> 부세나 해중공원은 12/29(화)가 임시휴장이라(공식 공지) 그날은 오키나와 월드로 잡았어요. 12/28에 다녀오고 12/29를 쉬는 날로 바꿔도 됩니다.</p>
+</article>
+
+<article class="day" id="day4">
+  <div class="dhead"><span class="dnum">4일차</span><h3>12/30 수</h3><span class="base">모토부 · 에어비앤비</span></div>
+  <ol class="tl">
+    <li><time>09:30</time><div class="what"><b>캄파나 체크아웃</b><p>짐 싣고 출발 준비</p></div></li>
+    <li class="move"><time>10:30</time><div class="what"><b>모토부로 이동</b><p>83분·72km, 고속도로 경유. 중간에 휴게소 한 번</p></div></li>
+    <li><time>12:00</time><div class="what"><b>모토부 도착 · 점심</b><p>체크인 전이라 짐은 차에 두고 식사</p></div></li>
+    <li><time>13:30</time><div class="what"><b>오키찬 미니동물원</b><p>해양박공원 안 무료 동물 구역. 5살이 제일 좋아할 곳</p></div></li>
+    <li><time>15:00</time><div class="what"><b>에어비앤비 체크인</b><p>136 Ishikawa, Motobu — 츄라우미까지 차 2분·800m</p></div></li>
+    <li><time>17:00</time><div class="what"><b>장보고 집밥</b><p>1살 있는 저녁은 집밥이 제일 편해요. 다음 날 아침거리도 함께</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/bise2.jpg" alt="비세 후쿠기 나무길" data-cap="비세 후쿠기 — 굵은 나무가 터널을 이룹니다">
+    <img src="img/churaumi3.jpg" alt="해양박공원 잔디" data-cap="해양박공원 잔디밭 — 오키찬 동물원이 이 안에 있어요">
+  </div>
+</article>
+
+<article class="day" id="day5">
+  <div class="dhead"><span class="dnum">5일차</span><h3>12/31 목</h3><span class="base">모토부 · 츄라우미</span></div>
+  <ol class="tl">
+    <li><time>08:10</time><div class="what"><b>에어비앤비 출발</b><p>차 2분. 아침 8시 반 오픈이라 일찍 움직이면 덜 붐벼요</p></div></li>
+    <li><time>08:30</time><div class="what"><b>츄라우미 아쿠아리움</b><p>입장 마감 17:30, 6세 미만 무료라 5살은 공짜</p></div></li>
+    <li><time>11:30</time><div class="what"><b>점심 · 해양박공원 산책</b><p>돌고래 라군·바다거북관은 무료 구역</p></div></li>
+    <li><time>13:30</time><div class="what"><b>비세 후쿠기 나무길</b><p>그늘 진 길이라 유모차로 걷기 좋아요. 바다 쪽으로 빠져나오면 조용한 해변</p></div></li>
+    <li><time>16:00</time><div class="what"><b>숙소로 · 연말 저녁</b><p>12/31 저녁은 모토부 식당이 일찍 닫거나 예약이 찹니다. 미리 정해 두기</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/churaumi1.jpg" alt="츄라우미 큰 수조" data-cap="츄라우미 큰 수조 — 5살이 제일 오래 서 있을 자리">
+    <img src="img/bise1.jpg" alt="비세 후쿠기 길" data-cap="비세 후쿠기 나무길 입구">
+  </div>
+  <p class="tip"><b>연말이라 사람이 많아요.</b> 8시 반 오픈 직후에 큰 수조부터 보고, 11시 넘어 붐비면 무료 구역으로 빠지는 순서가 편합니다.</p>
+</article>
+
+<article class="day" id="day6">
+  <div class="dhead"><span class="dnum">6일차</span><h3>1/1 금</h3><span class="base">나하 · 오리온</span></div>
+  <ol class="tl">
+    <li><time>09:00</time><div class="what"><b>아침 · 짐 싸기</b><p>에어비앤비 체크아웃 준비</p></div></li>
+    <li class="move"><time>11:30</time><div class="what"><b>나하로 이동</b><p>93분·88km. 렌터카 반납이 15:00까지라 여유 있게 출발</p></div></li>
+    <li class="move"><time>13:05</time><div class="what"><b>나하공항 · 차 반납</b><p>반납 후 택시로 호텔까지 15분 안팎</p></div></li>
+    <li><time>14:00</time><div class="what"><b>오리온 나하 체크인</b><p>아사토 1-2-21, 국제거리 바로 옆</p></div></li>
+    <li><time>15:30</time><div class="what"><b>국제거리 · 세나가섬</b><p>1/1은 쉬는 가게가 많아요. 백화점 식당가나 호텔 식당이 안전</p></div></li>
+    <li><time>18:30</time><div class="what"><b>저녁</b><p>새해 첫날이라 예약해 두면 마음 편합니다</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/kokusai1.jpg" alt="국제거리" data-cap="국제거리 — 호텔에서 걸어서 5분">
+    <img src="img/senaga2.jpg" alt="세나가섬 우미카지 테라스" data-cap="세나가섬 우미카지 테라스 — 공항 근처 바다 카페 거리">
+  </div>
+</article>
+
+<article class="day" id="day7">
+  <div class="dhead"><span class="dnum">7일차</span><h3>1/2 토</h3><span class="base">나하 → 인천</span></div>
+  <ol class="tl">
+    <li><time>08:30</time><div class="what"><b>아침 · 짐 정리</b><p>기념품 마지막 쇼핑은 호텔 근처에서</p></div></li>
+    <li><time>11:00</time><div class="what"><b>체크아웃</b><p>짐은 호텔에 맡기고 점심</p></div></li>
+    <li class="move"><time>12:45</time><div class="what"><b>공항으로</b><p>차로 38분·12km. 택시나 모노레일</p></div></li>
+    <li><time>13:25</time><div class="what"><b>나하공항 도착</b><p>국제선 2시간 전, 15:35 출발</p></div></li>
+  </ol>
+  <div class="strip">
+    <img src="img/orion1.jpg" alt="오리온 호텔 나하" data-cap="오리온 호텔 나하 — 국제거리 옆">
+    <img src="img/airport2.jpg" alt="나하공항" data-cap="나하공항 국제선 터미널">
+  </div>
+</article>
+
+<h2 id="places"><span class="n">03</span>장소 한눈에</h2>
+<p class="lead">사진을 누르면 크게 보입니다. 이름 아래 '지도 크게 보기'는 구글 지도로 열려요.</p>
+<div class="places">
+
+  <div class="place">
+    <img src="img/churaumi2.jpg" alt="츄라우미 아쿠아리움 입구" data-cap="츄라우미 아쿠아리움 입구">
+    <div class="body">
+      <h3>츄라우미 아쿠아리움</h3>
+      <p>12/31 오전. 8:30 오픈, 입장 마감 17:30, 6세 미만 무료. 큰 수조 앞이 하이라이트.</p>
+      <div class="row"><span class="meta">모토부 · 차 2분</span><a href="https://maps.google.com/?cid=16863911804921552894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/bise3.jpg" alt="비세 후쿠기" data-cap="비세 후쿠기 — 나무 터널 사이로 난 길">
+    <div class="body">
+      <h3>비세 후쿠기 나무길</h3>
+      <p>츄라우미 바로 옆 마을. 그늘 진 길이라 12월에도 걷기 좋고 유모차도 무난해요.</p>
+      <div class="row"><span class="meta">모토부 · 차 3분</span><a href="https://maps.google.com/?cid=11784430391842216502&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/sunset2.jpg" alt="캄파나 호텔과 선셋비치" data-cap="선셋비치에서 본 캄파나 호텔">
+    <div class="body">
+      <h3>선셋비치 · 미하마</h3>
+      <p>호텔에서 도보 1분. 모래놀이 하기 좋고, 12월 말 일몰은 17시 40분~50분.</p>
+      <div class="row"><span class="meta">차탄 · 도보 1분</span><a href="https://maps.google.com/?cid=3015535307302406064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/amvillage2.jpg" alt="아메리칸빌리지 거리" data-cap="미하마 아메리칸빌리지 거리">
+    <div class="body">
+      <h3>미하마 아메리칸빌리지</h3>
+      <p>호텔에서 도보 3분. 식당·슈퍼·영화관이 모여 있어요. 관람차는 2022년 철거, 지금은 없습니다.</p>
+      <div class="row"><span class="meta">차탄 · 도보 3분</span><a href="https://maps.google.com/?cid=2008179420793048012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/busena1.jpg" alt="부세나 해중공원 해변" data-cap="부세나 해중공원 앞 바다">
+    <div class="body">
+      <h3>부세나 해중공원</h3>
+      <p>12/29(화)는 임시휴장이라 이번 일정에선 빠졌어요. 12/28로 옮기면 됩니다. 11~3월 9:00~17:00, 유리배 9:10~17:00.</p>
+      <div class="row"><span class="meta">나고 · 차 48분</span><a href="https://maps.google.com/?cid=12367508207984647012&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/world1.jpg" alt="오키나와 월드 동굴" data-cap="오키나와 월드 석회동굴">
+    <div class="body">
+      <h3>오키나와 월드</h3>
+      <p>12/29 일정. 9:00~17:30(마지막 입장 16:00), 어린이(4~14세) 1,000엔. 큰 석회동굴과 류큐 마을, 에이사 공연.</p>
+      <div class="row"><span class="meta">난조 · 차 40분</span><a href="https://maps.google.com/?cid=18363440050121383371&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/kokusai2.jpg" alt="국제거리 시사" data-cap="국제거리 입구의 시사상">
+    <div class="body">
+      <h3>국제거리</h3>
+      <p>1/1 오후. 호텔에서 걸어서 5분. 새해 첫날은 문 닫는 가게가 많으니 백화점 식당가를 함께 기억해 두세요.</p>
+      <div class="row"><span class="meta">나하 · 도보 5분</span><a href="https://maps.google.com/?cid=10189739362213780994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/senaga3.jpg" alt="세나가섬 우미카지 테라스" data-cap="세나가섬 우미카지 테라스">
+    <div class="body">
+      <h3>세나가섬 우미카지 테라스</h3>
+      <p>공항에서 20분 안쪽. 바다 쪽으로 계단식으로 앉은 카페 거리라 마지막 날 들르기 좋아요.</p>
+      <div class="row"><span class="meta">토미구스쿠 · 차 25분</span><a href="https://maps.google.com/?cid=11904711692991169464&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/orion2.jpg" alt="오리온 호텔 나하 객실" data-cap="오리온 호텔 나하 객실 — 벽에 수족관 그림">
+    <div class="body">
+      <h3>오리온 호텔 나하</h3>
+      <p>1/1 하룻밤. 공항까지 차 38분, 국제거리 도보권이라 마지막 날 움직이기 편해요.</p>
+      <div class="row"><span class="meta">나하 아사토</span><a href="https://maps.google.com/?cid=17811079098770373654&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/campana3.jpg" alt="캄파나 수영장" data-cap="캄파나 스카이풀">
+    <div class="body">
+      <h3>베셀 호텔 캄파나 오키나와</h3>
+      <p>12/27–30. 미국빌리지 안, 선셋비치 도보 1분, 주차 무료. 츄라우미까지 차 90분.</p>
+      <div class="row"><span class="meta">차탄 미하마</span><a href="https://maps.google.com/?cid=16014684398124284498&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 크게 보기</a></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <img src="img/churaumi3.jpg" alt="모토부 해양박공원 잔디밭" data-cap="에어비앤비에서 차 2분 — 해양박공원 잔디밭">
+    <div class="body">
+      <h3>모토부 에어비앤비</h3>
+      <p>136 Ishikawa, Motobu. 츄라우미까지 800m. 근처 지도는 아래에 붙여 뒀어요.</p>
+      <div class="row"><span class="meta">12/30–1/1</span><a href="https://www.google.com/maps?q=26.6894628,127.8863316" target="_blank" rel="noopener">지도 열기</a></div>
+    </div>
+  </div>
+
+</div>
+<div class="mapcard">
+<iframe class="mapframe" src="https://www.google.com/maps?q=26.6894628,127.8863316&amp;z=15&amp;hl=ko&amp;output=embed" loading="lazy" title="모토부 에어비앤비 주변 지도"></iframe>
+<div class="mapacts">
+  <a class="mapbtn" href="https://www.google.com/maps?q=26.6894628,127.8863316" target="_blank" rel="noopener">구글 지도에서 열기</a>
+  <a class="mapbtn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.6894628,127.8863316" target="_blank" rel="noopener">여기로 길찾기</a>
+</div>
+<p class="caption">모토부 에어비앤비(136 Ishikawa) 주변 — 지도가 안 보이면 위 버튼을 눌러 주세요.</p>
+</div>
+
+<h2 id="check"><span class="n">04</span>떠나기 전 체크</h2>
+<p class="lead">누르면 체크 표시가 남고, 앱을 닫아도 기억합니다.</p>
+<div class="check" id="cl">
+  <label><input type="checkbox" data-k="passport"><span class="txt"><b>여권 4명 · 유효기간 6개월 이상</b><em>1살은 여권 따로, 가족 여권지참</em></span></label>
+  <label><input type="checkbox" data-k="idp"><span class="txt"><b>국제운전면허증</b><em>한국 면허증만으로는 일본에서 운전할 수 없어요</em></span></label>
+  <label><input type="checkbox" data-k="rental"><span class="txt"><b>렌터카 예약처에 항공편·도착 시간 알림</b><em>예약 픽업 12/27 15:00 vs 도착 15:35 — 변경 요청</em></span></label>
+  <label><input type="checkbox" data-k="carseat"><span class="txt"><b>카시트 2개(차일드·베이비) 요청 확인</b><em>예약에 포함돼 있음. 현장에서 모델 확인</em></span></label>
+  <label><input type="checkbox" data-k="carback"><span class="txt"><b>차 반납 1/1 15:00 · 나하공항</b><em>1/2는 차 없이 택시·모노레일</em></span></label>
+  <label><input type="checkbox" data-k="churaumi"><span class="txt"><b>츄라우미 12/31 오전 입장</b><em>8:30 오픈 · 온라인 티켓 여부 확인</em></span></label>
+  <label><input type="checkbox" data-k="ny"><span class="txt"><b>12/31·1/1 저녁 식당 정하기</b><em>연말엔 일찍 닫거나 예약이 차요</em></span></label>
+  <label><input type="checkbox" data-k="stroller"><span class="txt"><b>유모차 · 아기띠</b><em>츄라우미·비세 후쿠기에서 유모차 편함</em></span></label>
+  <label><input type="checkbox" data-k="diaper"><span class="txt"><b>기저귀·물티슈·분유 넉넉히</b><em>오키나와 드럭스토어에서 보충 가능</em></span></label>
+  <label><input type="checkbox" data-k="cloth"><span class="txt"><b>얇은 겉옷 + 반팔</b><em>낮 20도 안팎, 아침저녁은 쌀쌀</em></span></label>
+  <label><input type="checkbox" data-k="etc"><span class="txt"><b>ETC 카드 또는 톨게이트 현금</b><em>고속도로 구간 3번, 렌터카 옵션 확인</em></span></label>
+</div>
+<div class="checkbar"><div class="bar"><i id="barfill"></i></div><span id="bartext">0 / 11</span></div>
+
+<h2 id="notes"><span class="n">05</span>확인할 것</h2>
+<div class="notes">
+  <ul>
+    <li><b>12/27 도착 시각</b> — 15:35은 비행시간 2시간 15분으로 계산한 예상치예요. 항공권에 찍힌 도착 시각으로 바꿔 주세요.</li>
+    <li><b>렌터카 픽업</b> — 예약은 15:00, 비행기는 15:35 도착. 예약처에 항공편 번호를 알리면 늦게 도착해도 차를 잡아 둡니다.</li>
+    <li><b>이동 시간</b> — 모두 구글 지도 2026-12-08 조회, 해당 날짜·시각 교통 기준입니다. 연말이라 실제로는 조금 더 걸릴 수 있어요.</li>
+    <li><b>1/1 식당</b> — 새해 첫날은 문을 닫는 곳이 많습니다. 호텔 식당이나 백화점 식당가를 후보로.</li>
+    <li><b>관람차</b> — 미하마 관람차(SKYMAX60)는 2022년 철거됐고, 그 자리에 2026년 4월 호텔이 들어섰어요. 옛 사진·안내로 길 찾지 않기.</li>
+    <li><b>부세나 해중공원 12월 임시휴장</b> — 12/6·13·18·22·25·29 (공식 사이트 12/8 확인). 그래서 12/29는 오키나와 월드로 잡았어요.</li>
+    <li><b>캄파나 옥상 수영장</b> — 3월 20일~10월 31일만 운영, 겨울은 12층 출입 자체가 막혀요.</li>
+    <li><b>날씨</b> — 12월 말 오키나와는 낮 20도 안팎, 비가 오면 확 식습니다. 우비와 여분 옷 한 벌씩.</li>
+  </ul>
+</div>
+
+<footer>
+  이동 시간·장소 정보: Google Maps (2026-12-08 조회) · 츄라우미 운영시간: 공식 안내 (8:30–18:30, 입장 마감 17:30)<br>
+  사진: Google Maps 장소 사진<br>
+  카리나가 관수 가족을 위해 만들었어요 🌺
+</footer>
+</main>
+
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="닫기">×</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), lbi=document.getElementById('lbimg'), lbc=document.getElementById('lbcap');
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.tagName==='IMG' && t.dataset.cap!==undefined && t.closest('.strip,.place')){
+      lbi.src=t.currentSrc||t.src; lbc.textContent=t.dataset.cap||''; lb.classList.add('on');
+    }
+  });
+  function close(){lb.classList.remove('on'); lbi.src='';}
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  var boxes=[].slice.call(document.querySelectorAll('#cl input'));
+  var fill=document.getElementById('barfill'), txt=document.getElementById('bartext');
+  function paint(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    fill.style.width=(n/boxes.length*100)+'%';
+    txt.textContent=n+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    var k='oki-'+b.dataset.k;
+    try{b.checked=localStorage.getItem(k)==='1';}catch(e){}
+    b.addEventListener('change',function(){
+      try{localStorage.setItem(k,b.checked?'1':'0');}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script>
+(function(){
+  var audio=document.getElementById('trip-bgm'),
+      btn=document.getElementById('bgmbtn'),
+      bar=document.getElementById('bgmbar'),
+      fill=document.getElementById('bgmfill'),
+      time=document.getElementById('bgmtime'),
+      player=document.getElementById('bgmplayer'),
+      lyr=document.getElementById('bgmlyrics'),
+      lybtn=document.getElementById('bgmlyr');
+  if(!audio||!btn||!bar) return;
+
+  function fmt(s){
+    if(!isFinite(s)||s<0) s=0;
+    var m=Math.floor(s/60), r=Math.floor(s%60);
+    return m+':'+(r<10?'0':'')+r;
+  }
+  var userStopped=false;   // 사용자가 정지 버튼으로 직접 멈췄는지
+  var unlocked=false;      // 실제로 소리가 나기 시작했는지 (paused===false 확인된 뒤에만 true)
+
+  // 실제 재생이 시작된 게 확인된 뒤에만 잠금 해제로 본다
+  function markUnlocked(){
+    if(unlocked) return;
+    if(audio.paused) return;
+    unlocked=true;
+    document.removeEventListener('click',unlockHandler,true);
+    document.removeEventListener('touchend',unlockHandler,true);
+  }
+
+  function playSafe(){
+    var p;
+    try{ p=audio.play(); }catch(e){ return null; }
+    if(p && p.then){
+      p.then(function(){ markUnlocked(); }).catch(function(){});
+    } else if(!audio.paused){
+      markUnlocked();
+    }
+    return p;
+  }
+
+  // 화면 어디를 눌러도(캡처 단계, 계속 살아 있음) 재생을 한 번 더 시도한다.
+  // 재생/정지 버튼은 자기 click 핸들러만 타도록 여기서는 건너뛴다.
+  function unlockHandler(e){
+    if(unlocked || userStopped) return;
+    if(!audio.paused) { markUnlocked(); return; }
+    var t=e.target;
+    if(t && t.closest && t.closest('#bgmbtn')) return;
+    playSafe();
+  }
+  document.addEventListener('click',unlockHandler,true);
+  document.addEventListener('touchend',unlockHandler,true);
+
+  function tryAutoplay(){
+    if(userStopped || !audio.paused) return;
+    playSafe();   // 막히면(.catch) 위 unlockHandler가 첫 탭에서 다시 시도
+  }
+
+  function paint(){
+    var d=audio.duration;
+    var total=(isFinite(d)&&d>0)?d:113;
+    fill.style.width=(Math.min(audio.currentTime,total)/total*100)+'%';
+    time.textContent=fmt(audio.currentTime)+' / '+fmt(Math.round(total));
+    bar.setAttribute('aria-valuemax',Math.round(total));
+    bar.setAttribute('aria-valuenow',Math.round(audio.currentTime));
+  }
+  audio.addEventListener('loadedmetadata',paint);
+  audio.addEventListener('durationchange',paint);
+  audio.addEventListener('timeupdate',paint);
+  audio.addEventListener('play',function(){
+    player.classList.add('playing');
+    btn.setAttribute('aria-pressed','true');
+    btn.setAttribute('aria-label','여행 테마곡 일시정지');
+  });
+  audio.addEventListener('playing',markUnlocked);
+  audio.addEventListener('pause',function(){
+    player.classList.remove('playing');
+    btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-label','여행 테마곡 재생');
+    // 일부 웹뷰에서 loop가 끊길 때: 끝까지 재생된 채 멈췄다면 처음으로 되돌려 다시 재생
+    if(!userStopped && audio.ended){
+      try{ audio.currentTime=0; }catch(e){}
+      playSafe();
+    }
+  });
+  // loop 속성이 무시되는 웹뷰를 위한 보강
+  audio.addEventListener('ended',function(){
+    if(userStopped) return;
+    try{ audio.currentTime=0; }catch(e){}
+    playSafe();
+  });
+  audio.addEventListener('error',function(){
+    player.classList.remove('playing');
+    time.textContent='음악을 불러오지 못했어요';
+  });
+
+  btn.addEventListener('click',function(){
+    if(audio.paused){
+      userStopped=false;
+      var p=playSafe();
+      if(p && p.catch) p.catch(function(){ time.textContent='재생을 눌러 다시 시도해 주세요'; });
+    } else {
+      userStopped=true;
+      audio.pause();
+    }
+  });
+
+  bar.addEventListener('click',function(e){
+    var d=audio.duration;
+    if(!isFinite(d)||d<=0) return;
+    var r=bar.getBoundingClientRect();
+    if(!r.width) return;
+    var ratio=(e.clientX-r.left)/r.width;
+    ratio=Math.max(0,Math.min(1,ratio));
+    audio.currentTime=ratio*d;
+    paint();
+  });
+
+  lybtn.addEventListener('click',function(){
+    var open=lyr.hasAttribute('hidden');
+    if(open){ lyr.removeAttribute('hidden'); } else { lyr.setAttribute('hidden',''); }
+    lybtn.setAttribute('aria-expanded',open?'true':'false');
+    lybtn.textContent=open?'가사 닫기':'가사';
+  });
+
+  paint();
+  tryAutoplay();
+  // 일부 웹뷰는 autoplay 속성을 늦게 처리하므로 로드가 끝난 뒤 한 번 더
+  window.addEventListener('load',tryAutoplay);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible') tryAutoplay();
+  });
+})();
+</script>
+</body>
+</html>
